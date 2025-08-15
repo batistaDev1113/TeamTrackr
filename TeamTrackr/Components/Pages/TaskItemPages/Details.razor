@@ -1,0 +1,65 @@
+﻿@page "/taskitems/details"
+@using Microsoft.EntityFrameworkCore
+@using TeamTrackr.Core.Services
+@using TeamTrackr.Model
+@inject TaskItemService TaskItemService
+@inject NavigationManager NavigationManager
+@attribute [StreamRendering]
+
+<PageTitle>Details</PageTitle>
+
+<h1 class="position-relative">Task Details</h1>
+
+<hr />
+@if (taskItem is null)
+{
+    <h2 class="text-lg-center"><em>Loading Task...</em></h2>
+}
+else
+{
+    {
+        <dl class="row position-relative bg-light p-4">
+            <dt class="col-sm-2 fw-semibold">Title</dt>
+            <dd class="col-sm-10">@taskItem.Title</dd>
+
+            <dt class="col-sm-2 fw-semibold">Description</dt>
+            <dd class="col-sm-10">@taskItem.Description</dd>
+
+            <dt class="col-sm-2 fw-semibold">DateCreated</dt>
+            <dd class="col-sm-10">@taskItem.DateCreated.ToShortDateString()</dd>
+
+            <dt class="col-sm-2 fw-semibold">Status</dt>
+            <dd class="col-sm-10">@taskItem.Status</dd>
+
+            <dt class="col-sm-2 fw-semibold">AssignedTo</dt>
+            <dd class="col-sm-10">@taskItem.AssignedTo</dd>
+        </dl>
+        <div class="position-relative d-flex gap-3">
+            <a href="@($"/taskitems/edit?id={taskItem.Id}")" class="btn btn-primary">Edit</a>
+            <a class="btn btn-primary d-flex align-items-center justify-content-start" style="width: fit-content;" href="/taskitems">
+                <span class="me-2 d-flex align-items-center">
+                    <i class="bi bi-arrow-left"></i>
+                </span>
+                Back to List
+            </a>
+        </div>
+    }
+
+}
+
+@code {
+    private TaskItem? taskItem;
+
+    [SupplyParameterFromQuery]
+    private int Id { get; set; }
+
+    protected override async Task OnInitializedAsync()
+    {
+        taskItem ??= await TaskItemService.GetByIdAsync(Id);
+
+        if (taskItem is null)
+        {
+            NavigationManager.NavigateTo("notfound");
+        }
+    }
+}
