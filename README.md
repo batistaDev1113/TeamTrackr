@@ -14,10 +14,10 @@ A team task-tracking web app built with Blazor Server and Entity Framework Core.
 
 ## Tech stack
 
-- .NET 8 / ASP.NET Core Blazor (Interactive Server render mode)
+- .NET 8 / ASP.NET Core Blazor Web App (Interactive Server components registered; pages render statically)
 - Entity Framework Core 9 with SQL Server (LocalDB for local development)
 - Blazor QuickGrid and its Entity Framework adapter
-- Bootstrap 5 and Bootstrap Icons (bundled under `TeamTrackr/wwwroot`)
+- Bootstrap 5 (bundled under `TeamTrackr/wwwroot/bootstrap`) and Bootstrap Icons (CDN)
 
 ## Project structure
 
